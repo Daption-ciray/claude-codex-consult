@@ -75,25 +75,47 @@ You are not a rubber stamp. Take each distinct Codex point and tag it exactly on
 technical justification. Rejecting with sound reasoning is fine. "Claude's current approach is already
 the best available" is a legitimate conclusion. The goal is the better engineering decision, not agreement.
 
-## Step 5 — Produce the report
-Output exactly this structure:
+## Step 5 — Produce the report (ALWAYS as Markdown tables)
+Output the report as Markdown tables, exactly in this shape. Do NOT use the old
+numbered-list format — always render these two tables.
+
+**Main report table** — one row per section, in this order:
 
 ```
-=========================================
-CONSULTATION REPORT
-=========================================
-1.  Current project state
-2.  What Claude has implemented
-3.  Codex observations            (what Codex actually said)
-4.  Major risks
-5.  Better implementation ideas
-6.  Claude's evaluation of Codex feedback   (per-point: Accepted/Partial/Rejected/Deferred/Needs User)
-7.  Accepted improvements
-8.  Rejected suggestions          (each with the reason)
-9.  Recommended next steps        (concrete, actionable)
-10. Questions requiring user input
-11. Overall confidence            (Low / Medium / High + one line why)
+## CONSULTATION REPORT
+
+| # | Section | Content |
+|---|---------|---------|
+| 1 | Current project state | ... |
+| 2 | What Claude implemented | ... |
+| 3 | Codex observations (verbatim) | what Codex actually said |
+| 4 | Major risks | ... |
+| 5 | Better implementation ideas | ... |
+| 6 | Claude's evaluation of Codex feedback | per-point tag below |
+| 7 | Accepted improvements | ... |
+| 8 | Rejected suggestions | each with reason |
+| 9 | Recommended next steps | concrete, actionable |
+| 10 | Questions requiring user input | ... |
+| 11 | Overall confidence | Low / Medium / High + one line why |
 ```
+
+**Per-point evaluation table** — one row per distinct Codex point (Step 4 tags):
+
+```
+| Codex point | Verdict | Justification |
+|-------------|---------|---------------|
+| ... | Accepted / Partial / Rejected / Deferred / Needs User | one line |
+```
+
+**Round breakdown table** — one row per dialogue round:
+
+```
+| Round | Direction | Message (summary) | Codex reply (summary) |
+|-------|-----------|-------------------|-----------------------|
+| 1 | Claude → Codex | ... | ... |
+```
+
+Keep cells to one line each; summarize, don't dump. Match the user's language.
 Then surface the transcript path so the user can audit the raw exchange:
 ```bash
 echo "Full transcript: $STATE/transcript.md"
